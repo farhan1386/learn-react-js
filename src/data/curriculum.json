@@ -1,0 +1,1465 @@
+{
+  "title": "Modern React Engineering Curriculum",
+  "subtitle": "Interactive 8-Week Roadmap from ES6+ JavaScript to Production React",
+  "weeks": [
+    {
+      "id": "week-1-js",
+      "badgeText": "Week 1",
+      "badgeColor": "#3b82f6",
+      "title": "JavaScript Prerequisites (ES6+)",
+      "days": [
+        {
+          "dayNum": "Day 1",
+          "dayTitle": "Block Scope (let/const) & Template Literals",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Block Scope: let vs const vs var",
+                  "answer": "<p><strong>let</strong> and <strong>const</strong> lock variables inside their enclosing <code>{}</code> block, replacing function-scoped <code>var</code> to prevent hoisting and accidental redeclaration bugs.</p><ul><li>Use <code>const</code> by default for bindings that should not be reassigned.</li><li>Use <code>let</code> only when a variable's value needs to change.</li></ul><pre><code>let name = 'Farhan';\nname = 'Farhan Ahmed'; // Allowed\nconst maxRetries = 3;  // Immutable binding</code></pre>"
+                },
+                {
+                  "label": "Template Literals & Expression Interpolation",
+                  "answer": "<p><strong>Template Literals</strong> use backticks (<code>`...`</code>) to support multi-line text and inline <code>${expression}</code> evaluation without string concatenation.</p><pre><code>const price = 500, discount = 50;\nconst msg = `Total: Rs ${price - discount}`;</code></pre>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "01_BlockScopeVariables.js",
+                  "path": "/src/features/week-1-js/Day-1 Block Scope & Template Literals/01_BlockScopeVariables.js"
+                },
+                {
+                  "label": "02_TemplateLiteralStrings.js",
+                  "path": "/src/features/week-1-js/Day-1 Block Scope & Template Literals/02_TemplateLiteralStrings.js"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 2",
+          "dayTitle": "Arrow Functions, Destructuring, Spread & Rest",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Arrow Functions & Implicit Returns",
+                  "answer": "<p><strong>Arrow Functions (<code>=&gt;</code>)</strong> offer concise syntax and lexical <code>this</code> binding. Single-expression functions return implicitly without <code>{}</code> or <code>return</code>.</p><pre><code>const add = (a, b) =&gt; a + b;\nconst square = x =&gt; x * x;</code></pre>"
+                },
+                {
+                  "label": "Object & Array Destructuring",
+                  "answer": "<p><strong>Destructuring</strong> unpacks object properties by key name or array items by position, supporting renaming, default values, and nested extraction.</p><pre><code>const { name: userName, role = 'Member', ...rest } = user;\nconst [first, , third, ...others] = items;</code></pre>"
+                },
+                {
+                  "label": "Spread vs Rest Operators (...)",
+                  "answer": "<p><strong>Spread</strong> expands an object or array into individual items (essential for immutable React state updates), while <strong>Rest</strong> gathers remaining items into a new collection.</p><pre><code>const updatedUser = { ...user, role: 'Architect' };</code></pre>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "03_ArrowFunctionsSyntax.js",
+                  "path": "/src/features/week-1-js/Day-2 Arrow Functions, Destructuring, Spread & Rest/03_ArrowFunctionsSyntax.js"
+                },
+                {
+                  "label": "04_DestructuringUnpacking.js",
+                  "path": "/src/features/week-1-js/Day-2 Arrow Functions, Destructuring, Spread & Rest/04_DestructuringUnpacking.js"
+                },
+                {
+                  "label": "05_SpreadRestOperators.js",
+                  "path": "/src/features/week-1-js/Day-2 Arrow Functions, Destructuring, Spread & Rest/05_SpreadRestOperators.js"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 3",
+          "dayTitle": "Immutable Array Transformations (map, filter, reduce)",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Transforming Lists with .map()",
+                  "answer": "<p><code>.map()</code> transforms every element in an array via a callback and returns a <strong>new array</strong> of equal length. React uses <code>.map()</code> to convert data arrays into JSX lists.</p><pre><code>const labels = todos.map(t =&gt; t.text);</code></pre>"
+                },
+                {
+                  "label": "Selecting Subsets with .filter()",
+                  "answer": "<p><code>.filter()</code> runs a boolean predicate over an array and returns a <strong>new array</strong> containing only matching items without mutating state.</p><pre><code>const pending = todos.filter(t =&gt; !t.done);</code></pre>"
+                },
+                {
+                  "label": "Aggregating Data with .reduce()",
+                  "answer": "<p><code>.reduce()</code> folds an array sequentially into a single accumulated value (sum, count, or lookup map) starting from an initial value.</p><pre><code>const total = expenses.reduce((sum, n) =&gt; sum + n, 0);</code></pre>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "06_ArrayMapTransform.js",
+                  "path": "/src/features/week-1-js/Day-3 Array Transformations (map, filter, reduce)/06_ArrayMapTransform.js"
+                },
+                {
+                  "label": "07_ArrayFilterSelection.js",
+                  "path": "/src/features/week-1-js/Day-3 Array Transformations (map, filter, reduce)/07_ArrayFilterSelection.js"
+                },
+                {
+                  "label": "08_ArrayReduceAggregation.js",
+                  "path": "/src/features/week-1-js/Day-3 Array Transformations (map, filter, reduce)/08_ArrayReduceAggregation.js"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 4",
+          "dayTitle": "Conditional Logic, Ternary & Nullish Coalescing",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Short-Circuit Logical Operators (&&, ||, !)",
+                  "answer": "<p><code>&amp;&amp;</code> stops at the first falsy operand (used in React for conditional mounting: <code>isReady &amp;&amp; &lt;Panel /&gt;</code>). <code>||</code> stops at the first truthy operand, and <code>!</code> inverts boolean truthiness.</p>"
+                },
+                {
+                  "label": "Ternary Operator & Nullish Coalescing (??)",
+                  "answer": "<p>The <strong>Ternary Operator</strong> (<code>cond ? a : b</code>) switches between two expressions inline. <strong>Nullish Coalescing (<code>??</code>)</strong> falls back <em>only</em> on <code>null</code> or <code>undefined</code>, preserving valid <code>0</code> and <code>''</code> values.</p><pre><code>const count = 0;\nconst safeCount = count ?? 10; // 0 (preserved)</code></pre>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "09_TernaryOperator.js",
+                  "path": "/src/features/week-1-js/Day-4 Conditional Logic, Ternary & Nullish Coalescing/09_TernaryOperator.js"
+                },
+                {
+                  "label": "10_ShortCircuitNullish.js",
+                  "path": "/src/features/week-1-js/Day-4 Conditional Logic, Ternary & Nullish Coalescing/10_ShortCircuitNullish.js"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 5",
+          "dayTitle": "Promises, Async/Await & Fetch API",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Promises, async/await & fetch()",
+                  "answer": "<p><code>async</code>/<code>await</code> lets asynchronous Promise workflows read like sequential top-down code. Always check <code>response.ok</code> when using <code>fetch()</code> and wrap calls in <code>try / catch</code>.</p><pre><code>const res = await fetch('https://typicode.com');\nif (!res.ok) throw new Error(`HTTP ${res.status}`);\nconst user = await res.json();</code></pre>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "11_PromisesAsyncAwait.js",
+                  "path": "/src/features/week-1-js/Day-5 Async Await & Fetch API/11_PromisesAsyncAwait.js"
+                },
+                {
+                  "label": "12_FetchAPI.js",
+                  "path": "/src/features/week-1-js/Day-5 Async Await & Fetch API/12_FetchAPI.js"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 6",
+          "dayTitle": "Object Utilities & Optional Chaining",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Object.keys(), Object.values() & Object.entries()",
+                  "answer": "<p>These static methods convert objects into arrays of keys, values, or <code>[key, value]</code> pairs so you can iterate over object data with <code>.map()</code>.</p>"
+                },
+                {
+                  "label": "Optional Chaining (?.)",
+                  "answer": "<p><strong>Optional Chaining (<code>?.</code>)</strong> safely short-circuits nested property lookups and returns <code>undefined</code> instead of throwing a <code>TypeError</code> when a parent reference is <code>null</code> or <code>undefined</code>.</p><pre><code>const role = payload.admin?.settings?.role ?? 'Guest';</code></pre>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "13_ObjectUtilities.js",
+                  "path": "/src/features/week-1-js/Day-6 Object Utilities & Optional Chaining/13_ObjectUtilities.js"
+                },
+                {
+                  "label": "14_OptionalChaining.js",
+                  "path": "/src/features/week-1-js/Day-6 Object Utilities & Optional Chaining/14_OptionalChaining.js"
+                },
+                {
+                  "label": "15_ArrayIncludesSomeEvery.js",
+                  "path": "/src/features/week-1-js/Day-6 Object Utilities & Optional Chaining/15_ArrayIncludesSomeEvery.js"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 7",
+          "dayTitle": "ES6 Modules (Import/Export) & Error Handling",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Named vs Default Exports & Imports",
+                  "answer": "<p>ES6 Modules split applications into isolated files using named exports (<code>export const</code>) imported in braces <code>{ ... }</code>, and one primary <code>export default</code> per file.</p>"
+                },
+                {
+                  "label": "Structured Error Handling (try...catch...finally)",
+                  "answer": "<p><code>try</code> wraps risky code, <code>catch(err)</code> handles thrown exceptions gracefully, and <code>finally</code> runs cleanup logic unconditionally.</p>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "16_ImportModule.js",
+                  "path": "/src/features/week-1-js/Day-7 ES6 Modules Import Export & Error Handling/16_ImportModule.js"
+                },
+                {
+                  "label": "17_ExportModule.js",
+                  "path": "/src/features/week-1-js/Day-7 ES6 Modules Import Export & Error Handling/17_ExportModule.js"
+                },
+                {
+                  "label": "18_ErrorHandling.js",
+                  "path": "/src/features/week-1-js/Day-7 ES6 Modules Import Export & Error Handling/18_ErrorHandling.js"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-2-core-concepts",
+      "badgeText": "Week 2",
+      "badgeColor": "#6b7280",
+      "title": "Core React Concepts",
+      "days": [
+        {
+          "dayNum": "Day 1",
+          "dayTitle": "JSX Elements & Dynamic Expression Injection",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Core JSX Rules & Fragment Wrappers",
+                  "answer": "<p><strong>JSX</strong> compiles into React element objects and enforces three strict rules:</p><ul><li>Sibling nodes must share a single parent element or Fragment (<code>&lt;&gt;...&lt;/&gt;</code>).</li><li>HTML attributes use <code>camelCase</code> (<code>className</code>, <code>htmlFor</code>).</li><li>Void tags (<code>&lt;input /&gt;</code>, <code>&lt;br /&gt;</code>) must self-close explicitly.</li></ul>"
+                },
+                {
+                  "label": "Dynamic Expression Embedding ({})",
+                  "answer": "<p>Curly braces <code>{}</code> evaluate any valid inline JavaScript expression (variables, method calls, math, or ternaries) directly inside JSX.</p><pre><code>&lt;p&gt;Status: {credits &lt; 200 ? 'Critical Low' : 'Operational'}&lt;/p&gt;</code></pre>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "01_JSXRules.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-1 JSX Rules & Expressions/01_JSXRules.jsx"
+                },
+                {
+                  "label": "02_ExpressionJSX.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-1 JSX Rules & Expressions/02_ExpressionJSX.jsx"
+                },
+                {
+                  "label": "03_ReactJSXAttributes.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-1 JSX Rules & Expressions/03_ReactJSXAttributes.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 2",
+          "dayTitle": "Styling Approaches in React",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "CSS Stylesheets, Inline Styles & CSS Modules",
+                  "answer": "<p>React supports global stylesheets, camelCase inline style objects (<code>style={{ padding: '20px' }}</code>), and locally scoped <strong>CSS Modules</strong> (<code>styles.card</code>) that prevent class-name collisions.</p>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "InlineStyling.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-2 Styling/InlineStyling.jsx"
+                },
+                {
+                  "label": "CSSStylesheet.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-2 Styling/CSSStylesheet.jsx"
+                },
+                {
+                  "label": "CSSModules.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-2 Styling/CSSModules.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 3",
+          "dayTitle": "Component Architecture & Composition",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "PascalCase Components & Parent-Child Nesting",
+                  "answer": "<p>Functional components are <strong>PascalCase</strong> functions returning JSX. Complex interfaces are built by composing atomic child components inside parent layout views.</p>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "User.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-3 Components/User.jsx"
+                },
+                {
+                  "label": "CompanyDashboard.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-3 Components/CompanyDashboard.jsx"
+                },
+                {
+                  "label": "StoreApp.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-3 Components/StoreApp.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 4",
+          "dayTitle": "Unidirectional Props, Destructuring & children",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Unidirectional Props & Signature Destructuring",
+                  "answer": "<p>Data flows strictly top-down from parent to child via read-only <code>props</code>. Destructuring <code>({ title, count })</code> in the parameter list keeps components clean and concise.</p>"
+                },
+                {
+                  "label": "Containment Shells with props.children",
+                  "answer": "<p><code>props.children</code> renders any nested JSX or text placed between a component's opening and closing tags, enabling reusable cards, modals, and layout wrappers.</p>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "Greeting.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-4 Props/Greeting.jsx"
+                },
+                {
+                  "label": "UserProfile.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-4 Props/UserProfile.jsx"
+                },
+                {
+                  "label": "Frame.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-4 Props/Frame.jsx"
+                },
+                {
+                  "label": "UserWithDestructuring.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-4 Props/UserWithDestructuring.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 5",
+          "dayTitle": "Dynamic Lists, Reconciliation Keys & Forms",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "List Rendering (.map) & Stable Unique Keys",
+                  "answer": "<p>Lists render via <code>.map()</code> with a stable, unique <code>key</code> prop on the outer element so React's reconciliation engine tracks insertions, deletions, and reorders without re-rendering the entire list.</p>"
+                },
+                {
+                  "label": "Controlled vs Uncontrolled Form Inputs",
+                  "answer": "<p><strong>Controlled inputs</strong> bind <code>value</code> and <code>onChange</code> to React state as the single source of truth; <strong>uncontrolled inputs</strong> read DOM values on submit via <code>useRef</code>.</p>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "StandardList.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-5 Lists & Forms/StandardList.jsx"
+                },
+                {
+                  "label": "ControlledInput.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-5 Lists & Forms/ControlledInput.jsx"
+                },
+                {
+                  "label": "UncontrolledInput.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-5 Lists & Forms/UncontrolledInput.jsx"
+                },
+                {
+                  "label": "SelectList.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-5 Lists & Forms/SelectList.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 6",
+          "dayTitle": "Synthetic Events & Inline Callbacks",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "SyntheticEvent & Passing Arguments Safely",
+                  "answer": "<p>React wraps native DOM events in a cross-browser <code>SyntheticEvent</code>. Always pass arguments via an inline arrow wrapper (<code>onClick={() =&gt; handleDelete(id)}</code>) so the handler does not fire during render.</p>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "ClickCounter.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-6 Events/ClickCounter.jsx"
+                },
+                {
+                  "label": "SimpleForm.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-6 Events/SimpleForm.jsx"
+                },
+                {
+                  "label": "EventInspector.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-6 Events/EventInspector.jsx"
+                },
+                {
+                  "label": "InlineArgumentsRef.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-6 Events/InlineArgumentsRef.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 7",
+          "dayTitle": "Conditional Layout Rendering Patterns",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Ternary Toggling (? :) & Short-Circuit Mounting (&&)",
+                  "answer": "<p>Use <strong>ternary (<code>cond ? &lt;A /&gt; : &lt;B /&gt;</code>)</strong> for A/B branch switching and <strong>short-circuit (<code>isReady &amp;&amp; &lt;A /&gt;</code>)</strong> for single-branch mounting (ensure the left operand is strictly boolean).</p>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "TelemetryBanner.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-7 Conditional Rendering/TelemetryBanner.jsx"
+                },
+                {
+                  "label": "AdminPanel.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-7 Conditional Rendering/AdminPanel.jsx"
+                },
+                {
+                  "label": "ViewToggler.jsx",
+                  "path": "/src/features/week-2-core-concepts/Day-7 Conditional Rendering/ViewToggler.jsx"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-3-hooks",
+      "badgeText": "Week 3",
+      "badgeColor": "#10b981",
+      "title": "React Hooks Deep Dive",
+      "days": [
+        {
+          "dayNum": "Day 1",
+          "dayTitle": "State Hooks (useState & useReducer)",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "useState vs useReducer State Transitions",
+                  "answer": "<p><code>useState</code> manages local reactive values and schedules re-renders on update. <code>useReducer</code> centralizes complex, multi-action state transitions in a pure <code>(state, action) =&gt; nextState</code> reducer.</p>"
+                },
+                {
+                  "label": "Functional State Updates & Lazy Initialization",
+                  "answer": "<p>Pass an updater callback <code>setCount(prev =&gt; prev + 1)</code> whenever new state depends on previous state to prevent stale closures across batched updates.</p>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "Counter.jsx",
+                  "path": "/src/features/week-3-hooks/Day-1 State Hooks/Counter.jsx"
+                },
+                {
+                  "label": "ShoppingCart.jsx",
+                  "path": "/src/features/week-3-hooks/Day-1 State Hooks/ShoppingCart.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 2",
+          "dayTitle": "Context & Ref Hooks (useContext, useRef, useImperativeHandle)",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "useContext, useRef & useImperativeHandle",
+                  "answer": "<ul><li><code>useContext</code> reads shared values from an upstream Provider without prop drilling.</li><li><code>useRef</code> persists mutable values or DOM references across renders without triggering re-renders.</li><li><code>useImperativeHandle</code> exposes a restricted API on a <code>forwardRef</code> child.</li></ul>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "ThemeContext.jsx",
+                  "path": "/src/features/week-3-hooks/Day-2 Context & Ref Hooks/ThemeContext.jsx"
+                },
+                {
+                  "label": "TextInputFocus.jsx",
+                  "path": "/src/features/week-3-hooks/Day-2 Context & Ref Hooks/TextInputFocus.jsx"
+                },
+                {
+                  "label": "CustomInput.jsx",
+                  "path": "/src/features/week-3-hooks/Day-2 Context & Ref Hooks/CustomInput.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 3",
+          "dayTitle": "Effect Hooks (useEffect, useLayoutEffect & useInsertionEffect)",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Effect Timing: Paint vs Pre-Paint Layout Measurements",
+                  "answer": "<ul><li><code>useEffect</code> runs asynchronously <strong>after</strong> browser paint (API calls, subscriptions, event listeners).</li><li><code>useLayoutEffect</code> runs synchronously <strong>before</strong> paint for DOM measurements without flicker.</li><li><code>useInsertionEffect</code> injects CSS-in-JS <code>&lt;style&gt;</code> rules before layout reads.</li></ul>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "DocumentTitleUpdater.jsx",
+                  "path": "/src/features/week-3-hooks/Day-3 Effect Hooks/DocumentTitleUpdater.jsx"
+                },
+                {
+                  "label": "TooltipMeasure.jsx",
+                  "path": "/src/features/week-3-hooks/Day-3 Effect Hooks/TooltipMeasure.jsx"
+                },
+                {
+                  "label": "DynamicStyledButton.jsx",
+                  "path": "/src/features/week-3-hooks/Day-3 Effect Hooks/DynamicStyledButton.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 4",
+          "dayTitle": "Performance Hooks (useMemo, useCallback, useTransition, useDeferredValue)",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Memoization & Non-Blocking Concurrent UI Transitions",
+                  "answer": "<p><code>useMemo</code> caches expensive derived values, <code>useCallback</code> stabilizes function references for <code>React.memo</code> children, and <code>useTransition</code> / <code>useDeferredValue</code> keep input typing responsive during heavy re-renders.</p>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "HeavyCalculation.jsx",
+                  "path": "/src/features/week-3-hooks/Day-4 Performance Hooks/HeavyCalculation.jsx"
+                },
+                {
+                  "label": "Parent.jsx",
+                  "path": "/src/features/week-3-hooks/Day-4 Performance Hooks/Parent.jsx"
+                },
+                {
+                  "label": "SearchFilter.jsx",
+                  "path": "/src/features/week-3-hooks/Day-4 Performance Hooks/SearchFilter.jsx"
+                },
+                {
+                  "label": "DeferredList.jsx",
+                  "path": "/src/features/week-3-hooks/Day-4 Performance Hooks/DeferredList.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 5",
+          "dayTitle": "Utility & Custom Hooks",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "useId, useDebugValue, useSyncExternalStore & Custom Hooks",
+                  "answer": "<p><code>useId</code> generates SSR-safe unique accessibility IDs, <code>useSyncExternalStore</code> subscribes safely to external stores like <code>navigator.onLine</code>, and <strong>Custom Hooks</strong> (<code>useFetch</code>) extract reusable stateful logic into isolated functions.</p>"
+                }
+              ]
+            },
+            {
+              "title": "Coding",
+              "icon": "💻",
+              "items": [
+                {
+                  "label": "AccessibleInput.jsx",
+                  "path": "/src/features/week-3-hooks/Day-5 Custom & Utility Hooks/AccessibleInput.jsx"
+                },
+                {
+                  "label": "NetworkMonitor.jsx",
+                  "path": "/src/features/week-3-hooks/Day-5 Custom & Utility Hooks/NetworkMonitor.jsx"
+                },
+                {
+                  "label": "StatusDisplay.jsx",
+                  "path": "/src/features/week-3-hooks/Day-5 Custom & Utility Hooks/StatusDisplay.jsx"
+                },
+                {
+                  "label": "CustomHookFetchData.jsx",
+                  "path": "/src/features/week-3-hooks/Day-5 Custom & Utility Hooks/CustomHookFetchData.jsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 6",
+          "dayTitle": "Rules of Hooks & Stale Closure Prevention",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Top-Level Call Order & Exhaustive Dependencies",
+                  "answer": "<p>Always call Hooks at the top level of React functions—never inside loops, conditions, or nested callbacks—so React preserves hook state order across renders.</p>"
+                },
+                {
+                  "label": "Diagnosing & Fixing Stale Closures in Timers & Listeners",
+                  "answer": "<p>Callbacks inside <code>setInterval</code> or event listeners capture variables from the render in which they were created. Fix stale reads using functional state updates or a synced <code>useRef</code>.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 7",
+          "dayTitle": "Custom Hook Composition & Week 3 Capstone",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Composing Reusable Hooks (useDebounce, useLocalStorage, useToggle)",
+                  "answer": "<p>Small single-responsibility custom hooks can call one another to build clean, testable abstractions without duplicating lifecycle logic across components.</p>"
+                },
+                {
+                  "label": "Capstone Review: Building a Hook-Driven Data Dashboard",
+                  "answer": "<p>Combine <code>useReducer</code>, <code>useContext</code>, <code>useDeferredValue</code>, and a custom <code>useFetch</code> hook to build a responsive, filterable dashboard.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-4-side-effects",
+      "badgeText": "Week 4",
+      "badgeColor": "#06b6d4",
+      "title": "Side Effects, APIs & Tooling",
+      "days": [
+        {
+          "dayNum": "Day 1",
+          "dayTitle": "Effect Dependency Arrays & Cleanup Functions",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Dependency Array Rules ([] vs [dep] vs Omitted)",
+                  "answer": "<ul><li><code>[]</code> runs once on mount and cleans up on unmount.</li><li><code>[dep]</code> re-runs whenever <code>dep</code> changes.</li><li>Omitting the array runs after every render.</li></ul>"
+                },
+                {
+                  "label": "Preventing Memory Leaks with Cleanup Functions",
+                  "answer": "<p>Return a cleanup function from <code>useEffect</code> to clear intervals, abort pending fetch requests, and remove <code>window</code> event listeners before re-running or unmounting.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 2",
+          "dayTitle": "Async REST API Integration & Error States",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Fetching Data Safely with Loading, Error & AbortController",
+                  "answer": "<p>Define an inner <code>async</code> function inside <code>useEffect</code> (since effect callbacks cannot directly return a Promise) and track <code>data</code>, <code>loading</code>, and <code>error</code> states cleanly.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 3",
+          "dayTitle": "Client-Side Persistence (localStorage & Vite)",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Lazy State Initialization with localStorage",
+                  "answer": "<p>Pass an initializer function <code>useState(() =&gt; JSON.parse(localStorage.getItem('key')) ?? [])</code> so storage is read once on mount, and sync updates inside <code>useEffect</code>.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 4",
+          "dayTitle": "Debouncing, Throttling & Race Condition Control",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Debouncing Search Inputs Inside useEffect",
+                  "answer": "<p>Wrap API search triggers in a <code>setTimeout</code> inside <code>useEffect</code> and call <code>clearTimeout</code> in the cleanup function so network calls only fire after the user stops typing.</p>"
+                },
+                {
+                  "label": "Preventing Out-of-Order Responses with AbortController",
+                  "answer": "<p>Instantiate <code>const controller = new AbortController()</code> per effect run, pass <code>signal: controller.signal</code> to <code>fetch()</code>, and call <code>controller.abort()</code> on cleanup.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 5",
+          "dayTitle": "Environment Variables, Vite Config & Dev Tooling",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Managing Secrets & API URLs with import.meta.env",
+                  "answer": "<p>In Vite, prefix client-exposed environment variables with <code>VITE_</code> in <code>.env</code> files and access them safely via <code>import.meta.env.VITE_API_URL</code>.</p>"
+                },
+                {
+                  "label": "Path Aliases, ESLint Rules & React DevTools Profiler",
+                  "answer": "<p>Configure <code>resolve.alias</code> in <code>vite.config.js</code> for clean imports, enforce <code>eslint-plugin-react-hooks</code>, and inspect render commits in React DevTools.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 6",
+          "dayTitle": "Declarative Data Fetching & Caching Concepts",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Server State vs Client State & Stale-While-Revalidate",
+                  "answer": "<p>Server state is asynchronous, shared, and cacheable. Understanding stale-while-revalidate caching, deduplication, and background refetching prepares you for TanStack Query / SWR.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 7",
+          "dayTitle": "Error Boundaries & Week 4 Integration Lab",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Graceful Fallback UIs with Error Boundaries",
+                  "answer": "<p>Error Boundaries catch rendering and lifecycle errors in child component trees and display a fallback UI instead of crashing the entire application.</p>"
+                },
+                {
+                  "label": "Integration Lab: Debounced API Explorer with Persistence",
+                  "answer": "<p>Build a live API search explorer with <code>AbortController</code>, debounced query state, <code>localStorage</code> bookmarks, and error recovery.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-5-advanced-routing",
+      "badgeText": "Week 5",
+      "badgeColor": "#f59e0b",
+      "title": "Advanced Client-Side Routing",
+      "days": [
+        {
+          "dayNum": "Day 1",
+          "dayTitle": "Declarative Routing with React Router",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "BrowserRouter, Routes, Route & Link vs NavLink",
+                  "answer": "<p>Client-side routing maps URL paths to React views without full-page reloads. Use <code>&lt;NavLink&gt;</code> for navigation menus that automatically apply active styles to the matched route.</p>"
+                },
+                {
+                  "label": "Relative vs Absolute Link Paths & History Stack",
+                  "answer": "<p>Leading slashes (<code>/dashboard</code>) resolve from the root domain, while relative paths (<code>settings</code>) append to the parent route's matched URL segment.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 2",
+          "dayTitle": "Dynamic Params, Query Strings & Programmatic Navigation",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "useParams, useSearchParams & useNavigate",
+                  "answer": "<p><code>useParams()</code> extracts dynamic route segments (<code>/users/:id</code>), <code>useSearchParams()</code> manages URL filter queries (<code>?tab=active</code>), and <code>useNavigate()</code> redirects programmatically after form submissions.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 3",
+          "dayTitle": "Nested Layouts (<Outlet />) & Index Routes",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Shared Shell Layouts & Default Index Routes",
+                  "answer": "<p>Parent layout routes render persistent navbars and sidebars around an <code>&lt;Outlet /&gt;</code> slot, while <code>&lt;Route index /&gt;</code> defines the default child view rendered at the parent path.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 4",
+          "dayTitle": "Protected Routes, Role Guards & Redirects",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Auth Route Guards & Preserving Return Locations",
+                  "answer": "<p>Wrapper route guards inspect authentication state and redirect unauthenticated visitors via <code>&lt;Navigate to='/login' state={{ from: location }} replace /&gt;</code> so they return after signing in.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 5",
+          "dayTitle": "Data Routers, Loaders & Actions (createBrowserRouter)",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Route Loaders (useLoaderData) & Form Actions (useActionData)",
+                  "answer": "<p>React Router's data APIs fetch route data in parallel <em>before</em> rendering via <code>loader</code> functions and handle form mutations declaratively through <code>&lt;Form&gt;</code> and <code>action</code> handlers.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 6",
+          "dayTitle": "Route Error Elements, 404 Fallbacks & Scroll Restoration",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Scoped Route errorElement & useRouteError()",
+                  "answer": "<p>Attaching an <code>errorElement</code> to individual routes isolates loader or rendering failures to that specific section instead of crashing the entire navigation shell.</p>"
+                },
+                {
+                  "label": "404 Catch-All Routes & Scroll Position Management",
+                  "answer": "<p>Use <code>path='*'</code> to display a helpful Not Found page and <code>&lt;ScrollRestoration /&gt;</code> to reset or restore scroll positions across browser back/forward navigation.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 7",
+          "dayTitle": "URL State Architecture & Week 5 Routing Lab",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Designing Shareable, Deep-Linkable UI States",
+                  "answer": "<p>Store shareable UI state (active filters, pagination, selected tabs, and modal IDs) in URL params and search queries so links can be bookmarked and refreshed safely.</p>"
+                },
+                {
+                  "label": "Week 5 Lab: Multi-Role SaaS Dashboard Router",
+                  "answer": "<p>Build a multi-page application with nested dashboard layouts, role-based route guards, URL query filters, and custom 404 boundaries.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-6-state-management",
+      "badgeText": "Week 6",
+      "badgeColor": "#ef4444",
+      "title": "Scalable State Management",
+      "days": [
+        {
+          "dayNum": "Day 1",
+          "dayTitle": "Lifting State Up vs Global Context Architecture",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Colocating State & Lifting State to Common Ancestors",
+                  "answer": "<p>Keep state as close as possible to the components that read it. Lift state up only to the lowest common ancestor when sibling components need synchronized data.</p>"
+                },
+                {
+                  "label": "Splitting Context Providers (State vs Dispatch)",
+                  "answer": "<p>Separate rapidly changing state values from stable <code>dispatch</code> callbacks into two distinct Contexts so action-triggering buttons do not re-render when state changes.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 2",
+          "dayTitle": "Predictable State Machines with Context + useReducer",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Designing Pure Reducers, Action Creators & Custom Provider Hooks",
+                  "answer": "<p>Pair <code>useReducer</code> with Context and expose custom hooks (<code>useAuth()</code>, <code>useCart()</code>) that throw a clear error if consumed outside their Provider.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 3",
+          "dayTitle": "Lightweight External Stores with Zustand",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Atomic Selectors & Zero-Boilerplate Stores",
+                  "answer": "<p><strong>Zustand</strong> creates external hook-based stores without Provider wrappers. Components subscribe to fine-grained slices (<code>useStore(s =&gt; s.count)</code>) so unrelated updates never trigger re-renders.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 4",
+          "dayTitle": "Redux Toolkit (RTK): Slices, Immer & Async Thunks",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "configureStore, createSlice & Immutable Updates via Immer",
+                  "answer": "<p><strong>Redux Toolkit</strong> standardizes enterprise Redux with <code>createSlice</code> (which uses Immer under the hood so mutating syntax compiles into safe immutable updates) and Redux DevTools time-travel debugging.</p>"
+                },
+                {
+                  "label": "Async Workflows with createAsyncThunk",
+                  "answer": "<p><code>createAsyncThunk</code> automatically dispatches <code>pending</code>, <code>fulfilled</code>, and <code>rejected</code> lifecycle actions handled inside <code>extraReducers</code>.</p>"
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "dayNum": "Day 5",
+          "dayTitle": "Server State Management with TanStack Query (React Query)",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "useQuery, Query Keys, Caching & Background Refetching",
+                  "answer": "<p><strong>TanStack Query</strong> eliminates manual <code>useEffect</code> fetch boilerplate by caching server responses by <code>queryKey</code>, deduplicating parallel requests, and refreshing stale data automatically.</p>"
+                },
+                {
+                  "label": "Mutations (useMutation) & Cache Invalidation",
+                  "answer": "<p><code>useMutation</code> handles POST/PUT/DELETE operations and calls <code>queryClient.invalidateQueries({ queryKey: ['todos'] })</code> on success so UI lists stay synchronized with the backend.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 6",
+          "dayTitle": "Optimistic UI Updates & Normalized State Design",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Instant Feedback with Optimistic Updates & Rollbacks",
+                  "answer": "<p>Optimistic updates immediately apply user changes to the UI before the server responds, snapshotting previous state in <code>onMutate</code> so <code>onError</code> can roll back cleanly if the request fails.</p>"
+                },
+                {
+                  "label": "Normalizing Relational Collections (byId & allIds)",
+                  "answer": "<p>Storing nested entities as flat lookup maps (<code>{ entities: { [id]: item }, ids: [...] }</code>) prevents data duplication and makes single-item updates <code>O(1)</code> fast.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 7",
+          "dayTitle": "State Architecture Decision Matrix & Week 6 Capstone",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Choosing the Right Tool: Local, URL, Context, Zustand, RTK, or Query",
+                  "answer": "<p>Match state type to its owner: <strong>URL</strong> for navigation/filters, <strong>TanStack Query</strong> for server cache, <strong>Local/Context</strong> for scoped UI state, and <strong>Zustand/RTK</strong> for complex client-side domain state.</p>"
+                },
+                {
+                  "label": "Week 6 Capstone: Full-Featured E-Commerce Cart & Wishlist Store",
+                  "answer": "<p>Build a persistent cart and catalog workspace combining server-state caching with optimistic quantity updates and selector-driven client state.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-7-performance",
+      "badgeText": "Week 7",
+      "badgeColor": "#111827",
+      "title": "Performance Optimization & Code Splitting",
+      "days": [
+        {
+          "dayNum": "Day 1",
+          "dayTitle": "React Rendering Lifecycle & Profiler Diagnostics",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Render Phase vs Commit Phase & Why Components Re-Render",
+                  "answer": "<p>React updates UI in two phases: the pure <strong>Render phase</strong> (calculating Virtual DOM diffs) and the <strong>Commit phase</strong> (applying changes to the real DOM). Components re-render on state change, context change, or parent re-render.</p>"
+                },
+                {
+                  "label": "Measuring Bottlenecks with React DevTools Profiler & Flamegraphs",
+                  "answer": "<p>Always profile before optimizing. Use React DevTools Profiler's flamegraph and \"Highlight updates when components render\" to identify slow subtrees rather than guessing.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 2",
+          "dayTitle": "Component Memoization & Referential Stability",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "React.memo, useMemo & useCallback When Props Stay Equal",
+                  "answer": "<p><code>React.memo</code> skips re-rendering a child component when its props are shallowly equal. Pair it with <code>useCallback</code> (for function props) and <code>useMemo</code> (for object/array props) to preserve referential equality.</p>"
+                },
+                {
+                  "label": "Composition Patterns That Avoid Memoization (Children & State Colocation)",
+                  "answer": "<p>Moving rapidly changing state down into a small leaf component—or passing static JSX via <code>props.children</code>—naturally prevents expensive sibling subtrees from re-rendering without memo overhead.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 3",
+          "dayTitle": "Route-Based & Component Code Splitting (React.lazy & Suspense)",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Dynamic ES Imports & Route-Level Bundle Splitting",
+                  "answer": "<p><code>const Analytics = lazy(() =&gt; import('./Analytics'))</code> splits heavy routes and libraries into separate chunks downloaded only when the user visits that route, shrinking initial bundle size.</p>"
+                },
+                {
+                  "label": "Suspense Fallback Boundaries & Preloading Chunks on Hover",
+                  "answer": "<p>Wrap lazy components in <code>&lt;Suspense fallback={&lt;Skeleton /&gt;}&gt;</code> to prevent layout shifts, and trigger dynamic <code>import()</code> calls on link hover to make route transitions feel instant.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 4",
+          "dayTitle": "List Virtualization & Large Dataset Rendering",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Windowing 10,000+ Rows with TanStack Virtual / react-window",
+                  "answer": "<p>Rendering thousands of DOM nodes freezes scrolling. <strong>Virtualization (windowing)</strong> mounts only the visible viewport rows plus a small overscan buffer, keeping scroll performance locked at 60fps.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 5",
+          "dayTitle": "Concurrent Rendering, Transitions & Web Workers",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Prioritizing Urgent Input Updates with useTransition & useDeferredValue",
+                  "answer": "<p>Wrap non-urgent UI updates (like filtering large tables or switching heavy tabs) in <code>startTransition(() =&gt; setFilter(q))</code> so high-priority typing and click events never feel laggy.</p>"
+                },
+                {
+                  "label": "Offloading CPU-Heavy Work to Web Workers",
+                  "answer": "<p>Move heavy JSON parsing, CSV exports, or image processing off the browser's main UI thread into a dedicated <strong>Web Worker</strong> so animations and user interactions remain smooth.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 6",
+          "dayTitle": "Bundle Analysis, Tree Shaking & Asset Optimization",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Auditing Bundle Weight with rollup-plugin-visualizer & Tree Shaking",
+                  "answer": "<p>Inspect production bundle treemaps to spot bloated dependencies, prefer ES module imports so Vite's bundler can tree-shake unused exports, and split vendor chunks intentionally.</p>"
+                },
+                {
+                  "label": "Image Lazy Loading, WebP/AVIF & Font Subsetting",
+                  "answer": "<p>Use native <code>loading='lazy'</code>, modern image formats (WebP/AVIF), explicit width/height attributes to prevent Cumulative Layout Shift (CLS), and subsetted WOFF2 fonts.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 7",
+          "dayTitle": "Core Web Vitals & Week 7 Performance Audit Lab",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Optimizing LCP, INP & CLS in Production React Apps",
+                  "answer": "<p>Measure and optimize Google's Core Web Vitals: <strong>LCP</strong> (Largest Contentful Paint &lt; 2.5s), <strong>INP</strong> (Interaction to Next Paint &lt; 200ms), and <strong>CLS</strong> (Cumulative Layout Shift &lt; 0.1).</p>"
+                },
+                {
+                  "label": "Week 7 Lab: Auditing & Optimizing a Slow Data-Heavy App",
+                  "answer": "<p>Take an unoptimized React dashboard, profile its bottlenecks, and apply route code-splitting, list virtualization, and memoization to cut initial bundle size and interaction latency.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-8-testing",
+      "badgeText": "Week 8",
+      "badgeColor": "#2563eb",
+      "title": "Testing React Applications",
+      "days": [
+        {
+          "dayNum": "Day 1",
+          "dayTitle": "Testing Pyramid, Vitest Setup & React Testing Library",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Testing User Behavior Over Implementation Details",
+                  "answer": "<p>Query elements by accessible roles and labels (<code>screen.getByRole('button', { name: /submit/i })</code>) rather than CSS classes or internal state so tests remain resilient to refactors.</p>"
+                },
+                {
+                  "label": "Vitest + jsdom + @testing-library/jest-dom Configuration",
+                  "answer": "<p>Configure Vitest with <code>environment: 'jsdom'</code> and setup matchers like <code>toBeInTheDocument()</code> and <code>toHaveAccessibleName()</code> for expressive assertions.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 2",
+          "dayTitle": "Simulating Real User Interactions with userEvent",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "userEvent.setup() vs fireEvent for Realistic Browser Events",
+                  "answer": "<p>Prefer <code>const user = userEvent.setup()</code> with <code>await user.click()</code> and <code>await user.type()</code> because it dispatches the full sequence of focus, keyboard, and pointer events just like a real user.</p>"
+                },
+                {
+                  "label": "Testing Controlled Forms, Validation & Keyboard Navigation",
+                  "answer": "<p>Assert accessible error messages, disabled submit states, and Tab-key focus flow across multi-field forms.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 3",
+          "dayTitle": "Testing Custom Hooks, Context & State Reducers",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Testing Custom Hooks with renderHook() & Wrapper Providers",
+                  "answer": "<p>Use <code>renderHook(() =&gt; useCounter(), { wrapper: AppProviders })</code> and wrap state transitions in <code>act()</code> to test reusable hook logic cleanly.</p>"
+                },
+                {
+                  "label": "Unit Testing Pure Reducers & Selectors",
+                  "answer": "<p>Test <code>useReducer</code> and Redux Toolkit slice reducers as pure functions by passing initial state and actions and asserting the returned next state.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 4",
+          "dayTitle": "Mocking API Requests with MSW & Async UI Assertions",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Network-Level Mocking with Mock Service Worker (MSW)",
+                  "answer": "<p><strong>MSW</strong> intercepts outgoing <code>fetch</code> and Axios requests at the network layer using realistic REST handlers, letting you test loading spinners, success states, and HTTP 500 error boundaries without mocking internal modules.</p>"
+                },
+                {
+                  "label": "Async Queries (findBy* & waitFor) Without Flaky Timers",
+                  "answer": "<p>Use <code>await screen.findByText(...)</code> to wait automatically for asynchronous DOM updates instead of hardcoded <code>setTimeout</code> delays.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 5",
+          "dayTitle": "Testing Routed Components & Navigation Flows",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Testing Routes, Params & Redirects with MemoryRouter",
+                  "answer": "<p>Wrap routed components in <code>&lt;MemoryRouter initialEntries={['/week-1']}&gt;</code> during tests to verify dynamic route parameters, query string updates, and protected route redirects without touching browser history.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 6",
+          "dayTitle": "End-to-End (E2E) Browser Testing with Playwright",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Automating Full User Journeys in Real Browsers",
+                  "answer": "<p><strong>Playwright</strong> launches real Chromium, Firefox, and WebKit instances to test complete multi-page flows (login, form submission, localStorage persistence, and network responses) with auto-waiting locators.</p>"
+                },
+                {
+                  "label": "Accessibility Audits with axe-core & CI Test Pipelines",
+                  "answer": "<p>Integrate <code>@axe-core/playwright</code> to catch WCAG contrast and ARIA violations automatically and run Vitest + Playwright suites on every GitHub Actions pull request.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNum": "Day 7",
+          "dayTitle": "Test Coverage Strategy & Final Engineering Capstone",
+          "sections": [
+            {
+              "title": "Theory",
+              "icon": "📘",
+              "items": [
+                {
+                  "label": "Meaningful Coverage vs Vanity 100% Metrics",
+                  "answer": "<p>Focus test coverage on critical business logic, edge cases, error boundaries, and core user journeys rather than chasing 100% line coverage on trivial presentational markup.</p>"
+                },
+                {
+                  "label": "Final Capstone: Production-Ready Tested React Application",
+                  "answer": "<p>Ship an end-to-end tested React application complete with unit tests for custom hooks, integration tests with MSW, and Playwright E2E smoke tests.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
